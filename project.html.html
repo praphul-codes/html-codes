@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bus Ticket Booking System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f3;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #007bff;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 500px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .ticket {
+      margin-top: 20px;
+      padding: 15px;
+      background: #d1e7dd;
+      border-left: 5px solid #0f5132;
+      border-radius: 5px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>Bus Ticket Booking System</header>  <div class="container">
+    <label>Passenger Name</label>
+    <input type="text" id="name" placeholder="Enter your name" /><label>From</label>
+<select id="from">
+  <option value="Mysore">Mysore</option>
+  <option value="Bangalore">Bangalore</option>
+  <option value="Mandya">Mandya</option>
+</select>
+
+<label>To</label>
+<select id="to">
+  <option value="Bangalore">Bangalore</option>
+  <option value="Mysore">Mysore</option>
+  <option value="Hassan">Hassan</option>
+</select>
+
+<label>Number of Tickets</label>
+<input type="number" id="tickets" min="1" value="1" />
+
+<label>Ticket Price (per ticket)</label>
+<input type="number" id="price" value="200" />
+
+<button onclick="bookTicket()">Book Ticket</button>
+
+<div class="ticket" id="ticketBox"></div>
+
+  </div>  <script>
+    function bookTicket() {
+      const name = document.getElementById("name").value;
+      const from = document.getElementById("from").value;
+      const to = document.getElementById("to").value;
+      const tickets = parseInt(document.getElementById("tickets").value);
+      const price = parseFloat(document.getElementById("price").value);
+
+      if (name.trim() === "") {
+        alert("Please enter your name");
+        return;
+      }
+
+      const totalAmount = tickets * price;
+
+      const ticketBox = document.getElementById("ticketBox");
+      ticketBox.style.display = "block";
+      ticketBox.innerHTML = `
+        <h3>Booking Details</h3>
+        <p><strong>Passenger:</strong> ${name}</p>
+        <p><strong>From:</strong> ${from}</p>
+        <p><strong>To:</strong> ${to}</p>
+        <p><strong>Number of Tickets:</strong> ${tickets}</p>
+        <p><strong>Price per Ticket:</strong> ₹${price}</p>
+        <p><strong>Total Amount:</strong> ₹${totalAmount}</p>
+        <p><strong>Status:</strong> Confirmed ✔</p>
+      `;
+    }
+  </script></body>
+</html>
